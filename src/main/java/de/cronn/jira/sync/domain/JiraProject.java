@@ -1,67 +1,64 @@
 package de.cronn.jira.sync.domain;
 
 import java.util.List;
-
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 public class JiraProject extends JiraIdResource implements JiraNamedBean {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private String key;
-	private String name;
-	private String description;
-	private List<JiraIssueType> issueTypes;
+    private String key;
 
-	public JiraProject() {
-	}
+    private String name;
 
-	public JiraProject(String id, String key) {
-		super(id);
-		this.key = key;
-	}
+    private String description;
 
-	public String getKey() {
-		return key;
-	}
+    private List<JiraIssueType> issueTypes;
 
-	public void setKey(String key) {
-		this.key = key;
-	}
+    public JiraProject() {
+    }
 
-	@Override
-	public String getName() {
-		return name;
-	}
+    public JiraProject(String id, String key) {
+        super(id);
+        this.key = key;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public String getKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getDescription() {
-		return description;
-	}
+    public void setKey(String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setDescription(String description) {
-		this.description = description;
-	}
+    @Override
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setIssueTypes(List<JiraIssueType> issueTypes) {
-		this.issueTypes = issueTypes;
-	}
+    public void setName(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<JiraIssueType> getIssueTypes() {
-		return issueTypes;
-	}
+    public String getDescription() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this, ToStringStyle.SHORT_PREFIX_STYLE)
-			.append("id", getId())
-			.append("key", key)
-			.append("name", name)
-			.append("description", description)
-			.toString();
-	}
+    public void setDescription(String description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setIssueTypes(List<JiraIssueType> issueTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<JiraIssueType> getIssueTypes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

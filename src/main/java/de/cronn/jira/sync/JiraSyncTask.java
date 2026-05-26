@@ -10,14 +10,12 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
-
 import de.cronn.jira.sync.config.JiraProjectSync;
 import de.cronn.jira.sync.config.JiraSyncConfig;
 import de.cronn.jira.sync.domain.JiraIssue;
@@ -33,144 +31,106 @@ import de.cronn.jira.sync.strategy.SyncResult;
 @EnableConfigurationProperties(JiraSyncConfig.class)
 public class JiraSyncTask implements CommandLineRunner {
 
-	private static final Logger log = LoggerFactory.getLogger(JiraSyncTask.class);
+    private static final Logger log = LoggerFactory.getLogger(JiraSyncTask.class);
 
-	private final JiraService jiraSource;
-	private final JiraService jiraTarget;
-	private final JiraSyncConfig jiraSyncConfig;
-	private final JiraIssueLinker jiraIssueLinker;
-	private final MissingTargetJiraIssueSyncStrategy missingTargetJiraIssueSyncStrategy;
-	private final ExistingTargetJiraIssueSyncStrategy existingTargetJiraIssueSyncStrategy;
+    private final JiraService jiraSource;
 
-	public JiraSyncTask(JiraService jiraSource, JiraService jiraTarget, JiraSyncConfig jiraSyncConfig, JiraIssueLinker jiraIssueLinker, MissingTargetJiraIssueSyncStrategy missingTargetJiraIssueSyncStrategy, ExistingTargetJiraIssueSyncStrategy existingTargetJiraIssueSyncStrategy) {
-		this.jiraSource = jiraSource;
-		this.jiraTarget = jiraTarget;
-		this.jiraSyncConfig = jiraSyncConfig;
-		this.jiraIssueLinker = jiraIssueLinker;
-		this.missingTargetJiraIssueSyncStrategy = missingTargetJiraIssueSyncStrategy;
-		this.existingTargetJiraIssueSyncStrategy = existingTargetJiraIssueSyncStrategy;
-	}
+    private final JiraService jiraTarget;
 
-	@Override
-	public void run(String... args) throws Exception {
-		if (jiraSyncConfig.isAutostart()) {
-			sync();
-		} else {
-			log.info("not auto-starting sync");
-		}
-	}
+    private final JiraSyncConfig jiraSyncConfig;
 
-	public List<ProjectSyncResult> sync() {
-		if (jiraSyncConfig.getSource() == null || jiraSyncConfig.getTarget() == null) {
-			log.warn("Source or target is not defined");
-			return Collections.emptyList();
-		}
-		try {
-			jiraSource.login(jiraSyncConfig.getSource(), true);
-			jiraTarget.login(jiraSyncConfig.getTarget(), false);
+    private final JiraIssueLinker jiraIssueLinker;
 
-			log.info("going to link source={} with target={}", jiraSource, jiraTarget);
-			log.info("jiraSource server info: {}", jiraSource.getServerInfo());
-			log.info("jiraTarget server info: {}", jiraTarget.getServerInfo());
+    private final MissingTargetJiraIssueSyncStrategy missingTargetJiraIssueSyncStrategy;
 
-			Map<String, JiraProjectSync> projects = jiraSyncConfig.getProjects();
-			if (projects.isEmpty()) {
-				log.warn("No projects configured");
-				return Collections.emptyList();
-			}
-			return syncProjects(projects);
-		} catch (Exception e) {
-			log.error("Synchronisation failed", e);
-			throw e;
-		} finally {
-			jiraSource.close();
-			jiraTarget.close();
-		}
-	}
+    private final ExistingTargetJiraIssueSyncStrategy existingTargetJiraIssueSyncStrategy;
 
-	private List<ProjectSyncResult> syncProjects(Map<String, JiraProjectSync> projects) {
-		List<ProjectSyncResult> projectSyncResults = new ArrayList<>();
-		for (JiraProjectSync projectSync : projects.values()) {
-			ProjectSyncResult syncResult = syncProject(jiraSource, jiraTarget, projectSync);
-			projectSyncResults.add(syncResult);
-		}
+    public JiraSyncTask(JiraService jiraSource, JiraService jiraTarget, JiraSyncConfig jiraSyncConfig, JiraIssueLinker jiraIssueLinker, MissingTargetJiraIssueSyncStrategy missingTargetJiraIssueSyncStrategy, ExistingTargetJiraIssueSyncStrategy existingTargetJiraIssueSyncStrategy) {
+        this.jiraSource = jiraSource;
+        this.jiraTarget = jiraTarget;
+        this.jiraSyncConfig = jiraSyncConfig;
+        this.jiraIssueLinker = jiraIssueLinker;
+        this.missingTargetJiraIssueSyncStrategy = missingTargetJiraIssueSyncStrategy;
+        this.existingTargetJiraIssueSyncStrategy = existingTargetJiraIssueSyncStrategy;
+    }
 
-		List<JiraProjectSync> failedProjects = findFailedProjects(projectSyncResults);
+    @Override
+    public void run(String... args) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (!failedProjects.isEmpty()) {
-			String formattedProjects = failedProjects.stream().map(this::format).collect(Collectors.joining(", "));
-			throw new JiraSyncException("Synchronisation failed for: " + formattedProjects);
-		}
+    public List<ProjectSyncResult> sync() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return projectSyncResults;
-	}
+    private List<ProjectSyncResult> syncProjects(Map<String, JiraProjectSync> projects) {
+        List<ProjectSyncResult> projectSyncResults = new ArrayList<>();
+        for (JiraProjectSync projectSync : projects.values()) {
+            ProjectSyncResult syncResult = syncProject(jiraSource, jiraTarget, projectSync);
+            projectSyncResults.add(syncResult);
+        }
+        List<JiraProjectSync> failedProjects = findFailedProjects(projectSyncResults);
+        if (!failedProjects.isEmpty()) {
+            String formattedProjects = failedProjects.stream().map(this::format).collect(Collectors.joining(", "));
+            throw new JiraSyncException("Synchronisation failed for: " + formattedProjects);
+        }
+        return projectSyncResults;
+    }
 
-	private List<JiraProjectSync> findFailedProjects(List<ProjectSyncResult> projectSyncResults) {
-		return projectSyncResults.stream().filter(ProjectSyncResult::hasFailed)
-			.map(ProjectSyncResult::getProjectSync)
-			.collect(Collectors.toList());
-	}
+    private List<JiraProjectSync> findFailedProjects(List<ProjectSyncResult> projectSyncResults) {
+        return projectSyncResults.stream().filter(ProjectSyncResult::hasFailed).map(ProjectSyncResult::getProjectSync).collect(Collectors.toList());
+    }
 
-	private String format(JiraProjectSync projectSync) {
-		return MessageFormat.format("[{0} -> {1}]", projectSync.getSourceProject(), projectSync.getTargetProject());
-	}
+    private String format(JiraProjectSync projectSync) {
+        return MessageFormat.format("[{0} -> {1}]", projectSync.getSourceProject(), projectSync.getTargetProject());
+    }
 
-	private ProjectSyncResult syncProject(JiraService jiraSource, JiraService jiraTarget, JiraProjectSync projectSync) {
-		log.info("syncing project {}", format(projectSync));
+    private ProjectSyncResult syncProject(JiraService jiraSource, JiraService jiraTarget, JiraProjectSync projectSync) {
+        log.info("syncing project {}", format(projectSync));
+        try {
+            List<String> sourceFilterIds = projectSync.getSourceFilterIds();
+            Assert.notEmpty(sourceFilterIds, "sourceFilterIds must be configured");
+            Set<String> customFields = jiraSyncConfig.getFieldMapping().keySet();
+            List<JiraIssue> issues = sourceFilterIds.stream().map(sourceFilterId -> jiraSource.getIssuesByFilterId(sourceFilterId, customFields)).flatMap(Collection::stream).filter(StreamUtils.distinctByKey(JiraIssue::getKey)).collect(Collectors.toList());
+            Map<SyncResult, Long> resultCounts = new EnumMap<>(SyncResult.class);
+            for (SyncResult syncResult : SyncResult.values()) {
+                resultCounts.put(syncResult, 0L);
+            }
+            for (JiraIssue sourceIssue : issues) {
+                SyncResult syncResult = syncIssue(sourceIssue, jiraSource, jiraTarget, projectSync);
+                log.info("'{}' {}", sourceIssue.getKey(), syncResult.getDisplayName());
+                resultCounts.compute(syncResult, (k, v) -> v + 1);
+            }
+            for (Entry<SyncResult, Long> entry : resultCounts.entrySet()) {
+                log.info("{}   {} issues: {}", format(projectSync), entry.getKey().getDisplayName(), entry.getValue());
+            }
+            return new ProjectSyncResult(projectSync, resultCounts);
+        } catch (JiraSyncException e) {
+            log.error("Failed to synchronize {}", format(projectSync), e);
+            return ProjectSyncResult.genericException(projectSync);
+        }
+    }
 
-		try {
-			List<String> sourceFilterIds = projectSync.getSourceFilterIds();
-			Assert.notEmpty(sourceFilterIds, "sourceFilterIds must be configured");
-			Set<String> customFields = jiraSyncConfig.getFieldMapping().keySet();
-			List<JiraIssue> issues = sourceFilterIds.stream()
-				.map(sourceFilterId -> jiraSource.getIssuesByFilterId(sourceFilterId, customFields))
-				.flatMap(Collection::stream)
-				.filter(StreamUtils.distinctByKey(JiraIssue::getKey))
-				.collect(Collectors.toList());
+    private SyncResult syncIssue(JiraIssue sourceIssue, JiraService jiraSource, JiraService jiraTarget, JiraProjectSync projectSync) {
+        JiraProject project = sourceIssue.getFields().getProject();
+        if (!project.getKey().equals(projectSync.getSourceProject())) {
+            throw new JiraSyncException("Filter returned issue " + sourceIssue + " from unexpected project " + project);
+        }
+        try {
+            JiraIssue targetIssue = jiraIssueLinker.resolveIssue(sourceIssue, jiraSource, jiraTarget);
+            IssueSyncStrategy syncStrategy = getSyncStrategy(targetIssue);
+            return syncStrategy.sync(jiraSource, jiraTarget, sourceIssue, targetIssue, projectSync);
+        } catch (JiraSyncException e) {
+            log.error("Issue synchronisation failed", e);
+            return SyncResult.FAILED;
+        }
+    }
 
-			Map<SyncResult, Long> resultCounts = new EnumMap<>(SyncResult.class);
-			for (SyncResult syncResult : SyncResult.values()) {
-				resultCounts.put(syncResult, 0L);
-			}
-
-			for (JiraIssue sourceIssue : issues) {
-				SyncResult syncResult = syncIssue(sourceIssue, jiraSource, jiraTarget, projectSync);
-				log.info("'{}' {}", sourceIssue.getKey(), syncResult.getDisplayName());
-				resultCounts.compute(syncResult, (k, v) -> v + 1);
-			}
-
-			for (Entry<SyncResult, Long> entry : resultCounts.entrySet()) {
-				log.info("{}   {} issues: {}", format(projectSync), entry.getKey().getDisplayName(), entry.getValue());
-			}
-
-			return new ProjectSyncResult(projectSync, resultCounts);
-		} catch (JiraSyncException e) {
-			log.error("Failed to synchronize {}", format(projectSync), e);
-			return ProjectSyncResult.genericException(projectSync);
-		}
-	}
-
-	private SyncResult syncIssue(JiraIssue sourceIssue, JiraService jiraSource, JiraService jiraTarget, JiraProjectSync projectSync) {
-		JiraProject project = sourceIssue.getFields().getProject();
-		if (!project.getKey().equals(projectSync.getSourceProject())) {
-			throw new JiraSyncException("Filter returned issue " + sourceIssue + " from unexpected project " + project);
-		}
-		try {
-			JiraIssue targetIssue = jiraIssueLinker.resolveIssue(sourceIssue, jiraSource, jiraTarget);
-			IssueSyncStrategy syncStrategy = getSyncStrategy(targetIssue);
-			return syncStrategy.sync(jiraSource, jiraTarget, sourceIssue, targetIssue, projectSync);
-		} catch (JiraSyncException e) {
-			log.error("Issue synchronisation failed", e);
-			return SyncResult.FAILED;
-		}
-	}
-
-	private IssueSyncStrategy getSyncStrategy(JiraIssue targetIssue) {
-		if (targetIssue == null) {
-			return missingTargetJiraIssueSyncStrategy;
-		} else {
-			return existingTargetJiraIssueSyncStrategy;
-		}
-	}
-
+    private IssueSyncStrategy getSyncStrategy(JiraIssue targetIssue) {
+        if (targetIssue == null) {
+            return missingTargetJiraIssueSyncStrategy;
+        } else {
+            return existingTargetJiraIssueSyncStrategy;
+        }
+    }
 }

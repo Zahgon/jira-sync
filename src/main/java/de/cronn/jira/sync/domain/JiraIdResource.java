@@ -5,30 +5,27 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 public abstract class JiraIdResource extends JiraResource {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private String id;
+    private String id;
 
-	protected JiraIdResource() {
-	}
+    protected JiraIdResource() {
+    }
 
-	protected JiraIdResource(String id) {
-		this.id = id;
-	}
+    protected JiraIdResource(String id) {
+        this.id = id;
+    }
 
-	public String getId() {
-		return id;
-	}
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setId(String id) {
-		this.id = id;
-	}
+    public void setId(String id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this, ToStringStyle.SHORT_PREFIX_STYLE)
-			.append("id", getId())
-			.toString();
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -2,13 +2,11 @@ package de.cronn.jira.sync.strategy;
 
 import java.util.Map;
 import java.util.Map.Entry;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
-
 import de.cronn.jira.sync.config.JiraProjectSync;
 import de.cronn.jira.sync.config.JiraSyncConfig;
 import de.cronn.jira.sync.domain.JiraComment;
@@ -32,157 +30,144 @@ import de.cronn.jira.sync.service.JiraService;
 @Component
 public class CreateMissingTargetJiraIssueSyncStrategy implements MissingTargetJiraIssueSyncStrategy {
 
-	private static final Logger log = LoggerFactory.getLogger(CreateMissingTargetJiraIssueSyncStrategy.class);
+    private static final Logger log = LoggerFactory.getLogger(CreateMissingTargetJiraIssueSyncStrategy.class);
 
-	private JiraSyncConfig jiraSyncConfig;
-	private SummaryMapper summaryMapper;
-	private DescriptionMapper descriptionMapper;
-	private IssueTypeMapper issueTypeMapper;
-	private LabelMapper labelMapper;
-	private PriorityMapper priorityMapper;
-	private VersionMapper versionMapper;
-	private ComponentMapper componentMapper;
-	private CommentMapper commentMapper;
-	private JiraIssueLinker issueLinker;
-	private FieldMapper fieldMapper;
+    private JiraSyncConfig jiraSyncConfig;
 
-	@Autowired
-	public void setJiraSyncConfig(JiraSyncConfig jiraSyncConfig) {
-		this.jiraSyncConfig = jiraSyncConfig;
-	}
+    private SummaryMapper summaryMapper;
 
-	@Autowired
-	public void setSummaryMapper(SummaryMapper summaryMapper) {
-		this.summaryMapper = summaryMapper;
-	}
+    private DescriptionMapper descriptionMapper;
 
-	@Autowired
-	public void setDescriptionMapper(DescriptionMapper descriptionMapper) {
-		this.descriptionMapper = descriptionMapper;
-	}
+    private IssueTypeMapper issueTypeMapper;
 
-	@Autowired
-	public void setIssueTypeMapper(IssueTypeMapper issueTypeMapper) {
-		this.issueTypeMapper = issueTypeMapper;
-	}
+    private LabelMapper labelMapper;
 
-	@Autowired
-	public void setLabelMapper(LabelMapper labelMapper) {
-		this.labelMapper = labelMapper;
-	}
+    private PriorityMapper priorityMapper;
 
-	@Autowired
-	public void setVersionMapper(VersionMapper versionMapper) {
-		this.versionMapper = versionMapper;
-	}
+    private VersionMapper versionMapper;
 
-	@Autowired
-	public void setComponentMapper(ComponentMapper componentMapper) {
-		this.componentMapper = componentMapper;
-	}
+    private ComponentMapper componentMapper;
 
-	@Autowired
-	public void setPriorityMapper(PriorityMapper priorityMapper) {
-		this.priorityMapper = priorityMapper;
-	}
+    private CommentMapper commentMapper;
 
-	@Autowired
-	public void setCommentMapper(CommentMapper commentMapper) {
-		this.commentMapper = commentMapper;
-	}
+    private JiraIssueLinker issueLinker;
 
-	@Autowired
-	public void setIssueLinker(JiraIssueLinker issueLinker) {
-		this.issueLinker = issueLinker;
-	}
+    private FieldMapper fieldMapper;
 
-	@Autowired
-	public void setFieldMapper(FieldMapper fieldMapper) {
-		this.fieldMapper = fieldMapper;
-	}
+    @Autowired
+    public void setJiraSyncConfig(JiraSyncConfig jiraSyncConfig) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public SyncResult sync(JiraService jiraSource, JiraService jiraTarget, JiraIssue sourceIssue, JiraProjectSync projectSync) {
-		JiraProject targetProject = jiraTarget.getProjectByKey(projectSync.getTargetProject());
-		Assert.notNull(targetProject, "target project '" + projectSync.getTargetProject() + "' not found");
-		log.info("creating issue for {} in {}", sourceIssue.getKey(), targetProject);
-		JiraIssue issueToCreate = new JiraIssue(targetProject);
+    @Autowired
+    public void setSummaryMapper(SummaryMapper summaryMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		copyIssueType(sourceIssue, projectSync, targetProject, issueToCreate);
-		copySummary(sourceIssue, issueToCreate);
-		copyDescription(sourceIssue, issueToCreate, jiraSource);
-		copyPriority(jiraTarget, sourceIssue, issueToCreate);
-		copyLabels(sourceIssue, issueToCreate);
-		copyVersions(sourceIssue, issueToCreate, jiraTarget, projectSync);
-		copyFixVersions(sourceIssue, issueToCreate, jiraTarget, projectSync);
-		copyComponents(sourceIssue, issueToCreate, jiraTarget, projectSync);
-		copyCustomFields(jiraSource, jiraTarget, sourceIssue, issueToCreate);
+    @Autowired
+    public void setDescriptionMapper(DescriptionMapper descriptionMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		JiraIssue newIssue = jiraTarget.createIssue(issueToCreate);
-		linkIssues(jiraSource, jiraTarget, sourceIssue, projectSync, newIssue);
+    @Autowired
+    public void setIssueTypeMapper(IssueTypeMapper issueTypeMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (projectSync.isCopyCommentsToTarget()) {
-			copyComments(sourceIssue, jiraSource, newIssue, jiraTarget);
-		}
+    @Autowired
+    public void setLabelMapper(LabelMapper labelMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return SyncResult.CREATED;
-	}
+    @Autowired
+    public void setVersionMapper(VersionMapper versionMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void copyCustomFields(JiraService jiraSource, JiraService jiraTarget, JiraIssue sourceIssue, JiraIssue issueToCreate) {
-		JiraProject targetProject = issueToCreate.getFields().getProject();
-		Map<String, Object> mappedFields = fieldMapper.map(sourceIssue, jiraSource, jiraTarget, targetProject);
-		for (Entry<String, Object> entry : mappedFields.entrySet()) {
-			issueToCreate.getFields().setOther(entry.getKey(), entry.getValue());
-		}
-	}
+    @Autowired
+    public void setComponentMapper(ComponentMapper componentMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void linkIssues(JiraService jiraSource, JiraService jiraTarget, JiraIssue sourceIssue, JiraProjectSync projectSync, JiraIssue newIssue) {
-		issueLinker.linkIssue(sourceIssue, newIssue, jiraSource, jiraTarget, projectSync.getRemoteLinkIconInSource());
-		issueLinker.linkIssue(newIssue, sourceIssue, jiraTarget, jiraSource, projectSync.getRemoteLinkIconInTarget());
-	}
+    @Autowired
+    public void setPriorityMapper(PriorityMapper priorityMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void copyIssueType(JiraIssue sourceIssue, JiraProjectSync projectSync, JiraProject targetProject, JiraIssue issueToCreate) {
-		JiraIssueType targetIssueType = issueTypeMapper.mapIssueType(sourceIssue, jiraSyncConfig, projectSync, targetProject);
-		issueToCreate.getOrCreateFields().setIssuetype(targetIssueType);
-	}
+    @Autowired
+    public void setCommentMapper(CommentMapper commentMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void copyPriority(JiraService jiraTarget, JiraIssue sourceIssue, JiraIssue issueToCreate) {
-		JiraPriority targetPriority = priorityMapper.mapPriority(jiraTarget, sourceIssue);
-		issueToCreate.getOrCreateFields().setPriority(targetPriority);
-	}
+    @Autowired
+    public void setIssueLinker(JiraIssueLinker issueLinker) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void copyLabels(JiraIssue sourceIssue, JiraIssue issueToCreate) {
-		issueToCreate.getOrCreateFields().setLabels(labelMapper.mapLabels(sourceIssue));
-	}
+    @Autowired
+    public void setFieldMapper(FieldMapper fieldMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void copyVersions(JiraIssue sourceIssue, JiraIssue issueToCreate, JiraService jiraTarget, JiraProjectSync projectSync) {
-		issueToCreate.getOrCreateFields().setVersions(versionMapper.mapSourceToTarget(jiraTarget, sourceIssue.getFields().getVersions(), projectSync));
-	}
+    @Override
+    public SyncResult sync(JiraService jiraSource, JiraService jiraTarget, JiraIssue sourceIssue, JiraProjectSync projectSync) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void copyFixVersions(JiraIssue sourceIssue, JiraIssue issueToCreate, JiraService jiraTarget, JiraProjectSync projectSync) {
-		issueToCreate.getOrCreateFields().setFixVersions(versionMapper.mapSourceToTarget(jiraTarget, sourceIssue.getFields().getFixVersions(), projectSync));
-	}
+    private void copyCustomFields(JiraService jiraSource, JiraService jiraTarget, JiraIssue sourceIssue, JiraIssue issueToCreate) {
+        JiraProject targetProject = issueToCreate.getFields().getProject();
+        Map<String, Object> mappedFields = fieldMapper.map(sourceIssue, jiraSource, jiraTarget, targetProject);
+        for (Entry<String, Object> entry : mappedFields.entrySet()) {
+            issueToCreate.getFields().setOther(entry.getKey(), entry.getValue());
+        }
+    }
 
-	private void copyComponents(JiraIssue sourceIssue, JiraIssue issueToCreate, JiraService jiraTarget, JiraProjectSync projectSync) {
-		issueToCreate.getOrCreateFields().setComponents(componentMapper.mapSourceToTarget(jiraTarget, sourceIssue.getFields().getComponents(), projectSync));
-	}
+    private void linkIssues(JiraService jiraSource, JiraService jiraTarget, JiraIssue sourceIssue, JiraProjectSync projectSync, JiraIssue newIssue) {
+        issueLinker.linkIssue(sourceIssue, newIssue, jiraSource, jiraTarget, projectSync.getRemoteLinkIconInSource());
+        issueLinker.linkIssue(newIssue, sourceIssue, jiraTarget, jiraSource, projectSync.getRemoteLinkIconInTarget());
+    }
 
-	private void copySummary(JiraIssue sourceIssue, JiraIssue issueToCreate) {
-		issueToCreate.getOrCreateFields().setSummary(summaryMapper.mapSummary(sourceIssue));
-	}
+    private void copyIssueType(JiraIssue sourceIssue, JiraProjectSync projectSync, JiraProject targetProject, JiraIssue issueToCreate) {
+        JiraIssueType targetIssueType = issueTypeMapper.mapIssueType(sourceIssue, jiraSyncConfig, projectSync, targetProject);
+        issueToCreate.getOrCreateFields().setIssuetype(targetIssueType);
+    }
 
-	private void copyDescription(JiraIssue sourceIssue, JiraIssue issueToCreate, JiraService jiraSource) {
-		issueToCreate.getOrCreateFields().setDescription(descriptionMapper.mapSourceDescription(sourceIssue, jiraSource));
-	}
+    private void copyPriority(JiraService jiraTarget, JiraIssue sourceIssue, JiraIssue issueToCreate) {
+        JiraPriority targetPriority = priorityMapper.mapPriority(jiraTarget, sourceIssue);
+        issueToCreate.getOrCreateFields().setPriority(targetPriority);
+    }
 
-	private void copyComments(JiraIssue sourceIssue, JiraService jiraSource, JiraIssue newIssue, JiraService jiraTarget) {
-		JiraComments comment = sourceIssue.getFields().getComment();
-		if (comment != null && comment.getComments() != null) {
-			for (JiraComment jiraComment : comment.getComments()) {
-				String commentText = commentMapper.map(sourceIssue, jiraComment, jiraSource, false);
-				jiraTarget.addComment(newIssue.getKey(), commentText);
-			}
-		}
-	}
+    private void copyLabels(JiraIssue sourceIssue, JiraIssue issueToCreate) {
+        issueToCreate.getOrCreateFields().setLabels(labelMapper.mapLabels(sourceIssue));
+    }
 
+    private void copyVersions(JiraIssue sourceIssue, JiraIssue issueToCreate, JiraService jiraTarget, JiraProjectSync projectSync) {
+        issueToCreate.getOrCreateFields().setVersions(versionMapper.mapSourceToTarget(jiraTarget, sourceIssue.getFields().getVersions(), projectSync));
+    }
+
+    private void copyFixVersions(JiraIssue sourceIssue, JiraIssue issueToCreate, JiraService jiraTarget, JiraProjectSync projectSync) {
+        issueToCreate.getOrCreateFields().setFixVersions(versionMapper.mapSourceToTarget(jiraTarget, sourceIssue.getFields().getFixVersions(), projectSync));
+    }
+
+    private void copyComponents(JiraIssue sourceIssue, JiraIssue issueToCreate, JiraService jiraTarget, JiraProjectSync projectSync) {
+        issueToCreate.getOrCreateFields().setComponents(componentMapper.mapSourceToTarget(jiraTarget, sourceIssue.getFields().getComponents(), projectSync));
+    }
+
+    private void copySummary(JiraIssue sourceIssue, JiraIssue issueToCreate) {
+        issueToCreate.getOrCreateFields().setSummary(summaryMapper.mapSummary(sourceIssue));
+    }
+
+    private void copyDescription(JiraIssue sourceIssue, JiraIssue issueToCreate, JiraService jiraSource) {
+        issueToCreate.getOrCreateFields().setDescription(descriptionMapper.mapSourceDescription(sourceIssue, jiraSource));
+    }
+
+    private void copyComments(JiraIssue sourceIssue, JiraService jiraSource, JiraIssue newIssue, JiraService jiraTarget) {
+        JiraComments comment = sourceIssue.getFields().getComment();
+        if (comment != null && comment.getComments() != null) {
+            for (JiraComment jiraComment : comment.getComments()) {
+                String commentText = commentMapper.map(sourceIssue, jiraComment, jiraSource, false);
+                jiraTarget.addComment(newIssue.getKey(), commentText);
+            }
+        }
+    }
 }

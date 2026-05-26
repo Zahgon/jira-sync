@@ -5,43 +5,45 @@ import java.util.List;
 
 public class JiraSearchResult implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private long startAt;
-	private long maxResults;
-	private long total;
+    private long startAt;
 
-	private List<JiraIssue> issues;
+    private long maxResults;
 
-	public long getStartAt() {
-		return startAt;
-	}
+    private long total;
 
-	public void setStartAt(long startAt) {
-		this.startAt = startAt;
-	}
+    private List<JiraIssue> issues;
 
-	public long getMaxResults() {
-		return maxResults;
-	}
+    public long getStartAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setMaxResults(long maxResults) {
-		this.maxResults = maxResults;
-	}
+    public void setStartAt(long startAt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public long getTotal() {
-		return total;
-	}
+    public long getMaxResults() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setTotal(long total) {
-		this.total = total;
-	}
+    public void setMaxResults(long maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<JiraIssue> getIssues() {
-		return issues;
-	}
+    public long getTotal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setIssues(List<JiraIssue> issues) {
-		this.issues = issues;
-	}
+    public void setTotal(long total) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<JiraIssue> getIssues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setIssues(List<JiraIssue> issues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -5,22 +5,22 @@ import java.util.List;
 
 public class JiraTransitions implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private List<JiraTransition> transitions;
+    private List<JiraTransition> transitions;
 
-	public JiraTransitions() {
-	}
+    public JiraTransitions() {
+    }
 
-	public JiraTransitions(List<JiraTransition> transitions) {
-		this.transitions = transitions;
-	}
+    public JiraTransitions(List<JiraTransition> transitions) {
+        this.transitions = transitions;
+    }
 
-	public List<JiraTransition> getTransitions() {
-		return transitions;
-	}
+    public List<JiraTransition> getTransitions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setTransitions(List<JiraTransition> transitions) {
-		this.transitions = transitions;
-	}
+    public void setTransitions(List<JiraTransition> transitions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

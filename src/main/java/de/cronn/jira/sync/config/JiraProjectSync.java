@@ -7,158 +7,167 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 public class JiraProjectSync {
 
-	private String sourceProject;
-	private String targetProject;
-	private List<String> sourceFilterIds;
-	private URL remoteLinkIconInSource;
-	private URL remoteLinkIconInTarget;
-	private String targetIssueTypeFallback;
-	private Set<String> labelsToKeepInTarget = new LinkedHashSet<>();
-	private Map<String, TransitionConfig> transitions = new LinkedHashMap<>();
-	private Map<String, String> versionMapping = new LinkedHashMap<>();
-	private Set<String> versionsToIgnore = new LinkedHashSet<>();
-	private Map<String, String> componentMapping = new LinkedHashMap<>();
-	private Set<String> componentsToIgnore = new LinkedHashSet<>();
-	private Set<String> skipUpdateInTargetWhenStatusIn = new LinkedHashSet<>();
-	private boolean copyCommentsToTarget = false;
-	private Map<String, Map<String, String>> fieldValueMappings = new LinkedHashMap<>();
+    private String sourceProject;
 
-	public String getSourceProject() {
-		return sourceProject;
-	}
+    private String targetProject;
 
-	public void setSourceProject(String sourceProject) {
-		this.sourceProject = sourceProject;
-	}
+    private List<String> sourceFilterIds;
 
-	public String getTargetProject() {
-		return targetProject;
-	}
+    private URL remoteLinkIconInSource;
 
-	public void setTargetProject(String targetProject) {
-		this.targetProject = targetProject;
-	}
+    private URL remoteLinkIconInTarget;
 
-	public void setSourceFilterIds(String... sourceFilterIds) {
-		this.sourceFilterIds = Arrays.asList(sourceFilterIds);
-	}
+    private String targetIssueTypeFallback;
 
-	public List<String> getSourceFilterIds() {
-		return sourceFilterIds;
-	}
+    private Set<String> labelsToKeepInTarget = new LinkedHashSet<>();
 
-	public String getTargetIssueTypeFallback() {
-		return targetIssueTypeFallback;
-	}
+    private Map<String, TransitionConfig> transitions = new LinkedHashMap<>();
 
-	public void setTargetIssueTypeFallback(String targetIssueTypeFallback) {
-		this.targetIssueTypeFallback = targetIssueTypeFallback;
-	}
+    private Map<String, String> versionMapping = new LinkedHashMap<>();
 
-	public URL getRemoteLinkIconInTarget() {
-		return remoteLinkIconInTarget;
-	}
+    private Set<String> versionsToIgnore = new LinkedHashSet<>();
 
-	public void setRemoteLinkIconInTarget(URL remoteLinkIconInTarget) {
-		this.remoteLinkIconInTarget = remoteLinkIconInTarget;
-	}
+    private Map<String, String> componentMapping = new LinkedHashMap<>();
 
-	public URL getRemoteLinkIconInSource() {
-		return remoteLinkIconInSource;
-	}
+    private Set<String> componentsToIgnore = new LinkedHashSet<>();
 
-	public void setRemoteLinkIconInSource(URL remoteLinkIconInSource) {
-		this.remoteLinkIconInSource = remoteLinkIconInSource;
-	}
+    private Set<String> skipUpdateInTargetWhenStatusIn = new LinkedHashSet<>();
 
-	public void setLabelsToKeepInTarget(Set<String> labelsToKeepInTarget) {
-		this.labelsToKeepInTarget = labelsToKeepInTarget;
-	}
+    private boolean copyCommentsToTarget = false;
 
-	public Set<String> getLabelsToKeepInTarget() {
-		return labelsToKeepInTarget;
-	}
+    private Map<String, Map<String, String>> fieldValueMappings = new LinkedHashMap<>();
 
-	public void setTransitions(Map<String, TransitionConfig> transitions) {
-		this.transitions = transitions;
-	}
+    public String getSourceProject() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Map<String, TransitionConfig> getTransitions() {
-		return transitions;
-	}
+    public void setSourceProject(String sourceProject) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public TransitionConfig getTransition(String key) {
-		return transitions.get(key);
-	}
+    public String getTargetProject() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Map<String, String> getVersionMapping() {
-		return versionMapping;
-	}
+    public void setTargetProject(String targetProject) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setVersionMapping(Map<String, String> versionMapping) {
-		this.versionMapping = versionMapping;
-	}
+    public void setSourceFilterIds(String... sourceFilterIds) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setVersionsToIgnore(Set<String> versionsToIgnore) {
-		this.versionsToIgnore = versionsToIgnore;
-	}
+    public List<String> getSourceFilterIds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Set<String> getVersionsToIgnore() {
-		return versionsToIgnore;
-	}
+    public String getTargetIssueTypeFallback() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Map<String, String> getComponentMapping() {
-		return componentMapping;
-	}
+    public void setTargetIssueTypeFallback(String targetIssueTypeFallback) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setComponentMapping(Map<String, String> componentMapping) {
-		this.componentMapping = componentMapping;
-	}
+    public URL getRemoteLinkIconInTarget() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setComponentsToIgnore(Set<String> componentsToIgnore) {
-		this.componentsToIgnore = componentsToIgnore;
-	}
+    public void setRemoteLinkIconInTarget(URL remoteLinkIconInTarget) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Set<String> getComponentsToIgnore() {
-		return componentsToIgnore;
-	}
+    public URL getRemoteLinkIconInSource() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSkipUpdateInTargetWhenStatusIn(Set<String> skipUpdateInTargetWhenStatusIn) {
-		this.skipUpdateInTargetWhenStatusIn = skipUpdateInTargetWhenStatusIn;
-	}
+    public void setRemoteLinkIconInSource(URL remoteLinkIconInSource) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Set<String> getSkipUpdateInTargetWhenStatusIn() {
-		return skipUpdateInTargetWhenStatusIn;
-	}
+    public void setLabelsToKeepInTarget(Set<String> labelsToKeepInTarget) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setCopyCommentsToTarget(boolean copyCommentsToTarget) {
-		this.copyCommentsToTarget = copyCommentsToTarget;
-	}
+    public Set<String> getLabelsToKeepInTarget() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public boolean isCopyCommentsToTarget() {
-		return copyCommentsToTarget;
-	}
+    public void setTransitions(Map<String, TransitionConfig> transitions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setFieldValueMappings(Map<String, Map<String, String>> fieldValueMappings) {
-		this.fieldValueMappings = fieldValueMappings;
-	}
+    public Map<String, TransitionConfig> getTransitions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Map<String, Map<String, String>> getFieldValueMappings() {
-		return fieldValueMappings;
-	}
+    public TransitionConfig getTransition(String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this, ToStringStyle.SHORT_PREFIX_STYLE)
-			.append("sourceProject", sourceProject)
-			.append("targetProject", targetProject)
-			.toString();
-	}
+    public Map<String, String> getVersionMapping() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public void setVersionMapping(Map<String, String> versionMapping) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setVersionsToIgnore(Set<String> versionsToIgnore) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Set<String> getVersionsToIgnore() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Map<String, String> getComponentMapping() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setComponentMapping(Map<String, String> componentMapping) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setComponentsToIgnore(Set<String> componentsToIgnore) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Set<String> getComponentsToIgnore() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setSkipUpdateInTargetWhenStatusIn(Set<String> skipUpdateInTargetWhenStatusIn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Set<String> getSkipUpdateInTargetWhenStatusIn() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setCopyCommentsToTarget(boolean copyCommentsToTarget) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isCopyCommentsToTarget() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setFieldValueMappings(Map<String, Map<String, String>> fieldValueMappings) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Map<String, Map<String, String>> getFieldValueMappings() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

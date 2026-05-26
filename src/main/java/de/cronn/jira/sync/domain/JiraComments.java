@@ -6,46 +6,49 @@ import java.util.List;
 
 public class JiraComments implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private int startAt;
-	private int maxResults;
-	private int total;
-	private List<JiraComment> comments = new ArrayList<>();
+    private int startAt;
 
-	public int getStartAt() {
-		return startAt;
-	}
+    private int maxResults;
 
-	public void setStartAt(int startAt) {
-		this.startAt = startAt;
-	}
+    private int total;
 
-	public int getMaxResults() {
-		return maxResults;
-	}
+    private List<JiraComment> comments = new ArrayList<>();
 
-	public void setMaxResults(int maxResults) {
-		this.maxResults = maxResults;
-	}
+    public int getStartAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int getTotal() {
-		return total;
-	}
+    public void setStartAt(int startAt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setTotal(int total) {
-		this.total = total;
-	}
+    public int getMaxResults() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<JiraComment> getComments() {
-		return comments;
-	}
+    public void setMaxResults(int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setComments(List<JiraComment> comments) {
-		this.comments = comments;
-	}
+    public int getTotal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void addComment(JiraComment comment) {
-		this.comments.add(comment);
-	}
+    public void setTotal(int total) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<JiraComment> getComments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setComments(List<JiraComment> comments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void addComment(JiraComment comment) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

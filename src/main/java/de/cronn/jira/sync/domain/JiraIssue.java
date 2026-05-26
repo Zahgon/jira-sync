@@ -2,89 +2,78 @@ package de.cronn.jira.sync.domain;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class JiraIssue extends JiraIdResource {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private String key;
+    private String key;
 
-	private JiraIssueFields fields;
+    private JiraIssueFields fields;
 
-	private JiraChangeLog changelog;
+    private JiraChangeLog changelog;
 
-	public JiraIssue() {
-	}
+    public JiraIssue() {
+    }
 
-	public JiraIssue(JiraProject project) {
-		this.fields = new JiraIssueFields(project);
-	}
+    public JiraIssue(JiraProject project) {
+        this.fields = new JiraIssueFields(project);
+    }
 
-	public JiraIssue(String id, String key) {
-		super(id);
-		this.key = key;
-	}
+    public JiraIssue(String id, String key) {
+        super(id);
+        this.key = key;
+    }
 
-	public JiraIssue(String id, String key, String summary, JiraIssueStatus status) {
-		this(id, key);
-		fields = new JiraIssueFields();
-		fields.setSummary(summary);
-		fields.setStatus(status);
-	}
+    public JiraIssue(String id, String key, String summary, JiraIssueStatus status) {
+        this(id, key);
+        fields = new JiraIssueFields();
+        fields.setSummary(summary);
+        fields.setStatus(status);
+    }
 
-	public String getKey() {
-		return key;
-	}
+    public String getKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setKey(String key) {
-		this.key = key;
-	}
+    public void setKey(String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public JiraIssueFields getFields() {
-		return fields;
-	}
+    public JiraIssueFields getFields() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setFields(JiraIssueFields fields) {
-		this.fields = fields;
-	}
+    public void setFields(JiraIssueFields fields) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonIgnore
-	public JiraIssue withFields(JiraIssueFields fields) {
-		setFields(fields);
-		return this;
-	}
+    @JsonIgnore
+    public JiraIssue withFields(JiraIssueFields fields) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public JiraChangeLog getChangelog() {
-		return changelog;
-	}
+    public JiraChangeLog getChangelog() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setChangelog(JiraChangeLog changelog) {
-		this.changelog = changelog;
-	}
+    public void setChangelog(JiraChangeLog changelog) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonIgnore
-	public JiraIssueFields getOrCreateFields() {
-		if (fields == null) {
-			fields = new JiraIssueFields();
-		}
-		return fields;
-	}
+    @JsonIgnore
+    public JiraIssueFields getOrCreateFields() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonIgnore
-	public JiraChangeLog getOrCreateChangeLog() {
-		if (changelog == null) {
-			changelog = new JiraChangeLog();
-		}
-		return changelog;
-	}
+    @JsonIgnore
+    public JiraChangeLog getOrCreateChangeLog() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this, ToStringStyle.SHORT_PREFIX_STYLE)
-			.append("id", getId())
-			.append("key", key)
-			.toString();
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

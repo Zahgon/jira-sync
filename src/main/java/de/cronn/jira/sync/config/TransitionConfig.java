@@ -5,134 +5,136 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
-
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-
 import de.cronn.jira.sync.domain.JiraIssue;
 import de.cronn.jira.sync.domain.JiraIssueType;
 
 public class TransitionConfig {
 
-	private Set<String> sourceStatusIn = new LinkedHashSet<>();
-	private Set<String> targetStatusIn = new LinkedHashSet<>();
-	private String sourceStatusToSet;
-	private String targetStatusToSet;
-	private boolean copyResolutionToSource = false;
-	private boolean copyFixVersionsToSource = false;
-	private boolean onlyIfAssignedInTarget = false;
-	private boolean assignToMyselfInSource = false;
-	private boolean triggerIfIssueWasMovedBetweenProjects = false;
-	private Context onlyIfStatusTransitionNewerIn = null;
+    private Set<String> sourceStatusIn = new LinkedHashSet<>();
 
-	private Map<String, Map<String, String>> customFieldsToCopyFromTargetToSource = new LinkedHashMap<>();
+    private Set<String> targetStatusIn = new LinkedHashSet<>();
 
-	public TransitionConfig() {
-	}
+    private String sourceStatusToSet;
 
-	public Set<String> getSourceStatusIn() {
-		return sourceStatusIn;
-	}
+    private String targetStatusToSet;
 
-	public void setSourceStatusIn(Set<String> sourceStatusIn) {
-		this.sourceStatusIn = sourceStatusIn;
-	}
+    private boolean copyResolutionToSource = false;
 
-	public void setTargetStatusIn(Set<String> targetStatusIn) {
-		this.targetStatusIn = targetStatusIn;
-	}
+    private boolean copyFixVersionsToSource = false;
 
-	public String getSourceStatusToSet() {
-		return sourceStatusToSet;
-	}
+    private boolean onlyIfAssignedInTarget = false;
 
-	public void setSourceStatusToSet(String sourceStatusToSet) {
-		this.sourceStatusToSet = sourceStatusToSet;
-	}
+    private boolean assignToMyselfInSource = false;
 
-	public String getTargetStatusToSet() {
-		return targetStatusToSet;
-	}
+    private boolean triggerIfIssueWasMovedBetweenProjects = false;
 
-	public void setTargetStatusToSet(String targetStatusToSet) {
-		this.targetStatusToSet = targetStatusToSet;
-	}
+    private Context onlyIfStatusTransitionNewerIn = null;
 
-	public boolean isCopyResolutionToSource() {
-		return copyResolutionToSource;
-	}
+    private Map<String, Map<String, String>> customFieldsToCopyFromTargetToSource = new LinkedHashMap<>();
 
-	public void setCopyResolutionToSource(boolean copyResolutionToSource) {
-		this.copyResolutionToSource = copyResolutionToSource;
-	}
+    public TransitionConfig() {
+    }
 
-	public boolean isCopyFixVersionsToSource() {
-		return copyFixVersionsToSource;
-	}
+    public Set<String> getSourceStatusIn() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setCopyFixVersionsToSource(boolean copyFixVersionsToSource) {
-		this.copyFixVersionsToSource = copyFixVersionsToSource;
-	}
+    public void setSourceStatusIn(Set<String> sourceStatusIn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setOnlyIfAssignedInTarget(boolean onlyIfAssignedInTarget) {
-		this.onlyIfAssignedInTarget = onlyIfAssignedInTarget;
-	}
+    public void setTargetStatusIn(Set<String> targetStatusIn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public boolean isOnlyIfAssignedInTarget() {
-		return onlyIfAssignedInTarget;
-	}
+    public String getSourceStatusToSet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setAssignToMyselfInSource(boolean assignToMyselfInSource) {
-		this.assignToMyselfInSource = assignToMyselfInSource;
-	}
+    public void setSourceStatusToSet(String sourceStatusToSet) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public boolean isAssignToMyselfInSource() {
-		return assignToMyselfInSource;
-	}
+    public String getTargetStatusToSet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Set<String> getTargetStatusIn() {
-		return targetStatusIn;
-	}
+    public void setTargetStatusToSet(String targetStatusToSet) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public boolean isTriggerIfIssueWasMovedBetweenProjects() {
-		return triggerIfIssueWasMovedBetweenProjects;
-	}
+    public boolean isCopyResolutionToSource() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setTriggerIfIssueWasMovedBetweenProjects(boolean triggerIfIssueWasMovedBetweenProjects) {
-		this.triggerIfIssueWasMovedBetweenProjects = triggerIfIssueWasMovedBetweenProjects;
-	}
+    public void setCopyResolutionToSource(boolean copyResolutionToSource) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setCustomFieldsToCopyFromTargetToSource(Map<String, Map<String, String>> customFieldsToCopyFromTargetToSource) {
-		this.customFieldsToCopyFromTargetToSource = customFieldsToCopyFromTargetToSource;
-	}
+    public boolean isCopyFixVersionsToSource() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Map<String, Map<String, String>> getCustomFieldsToCopyFromTargetToSource() {
-		return customFieldsToCopyFromTargetToSource;
-	}
+    public void setCopyFixVersionsToSource(boolean copyFixVersionsToSource) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Map<String, String> getCustomFieldsToCopyFromTargetToSource(JiraIssue issue) {
-		return getCustomFieldsToCopyFromTargetToSource(issue.getFields().getIssuetype());
-	}
+    public void setOnlyIfAssignedInTarget(boolean onlyIfAssignedInTarget) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Map<String, String> getCustomFieldsToCopyFromTargetToSource(JiraIssueType issueType) {
-		return getCustomFieldsToCopyFromTargetToSource().getOrDefault(issueType.getName(), Collections.emptyMap());
-	}
+    public boolean isOnlyIfAssignedInTarget() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Context getOnlyIfStatusTransitionNewerIn() {
-		return onlyIfStatusTransitionNewerIn;
-	}
+    public void setAssignToMyselfInSource(boolean assignToMyselfInSource) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setOnlyIfStatusTransitionNewerIn(Context onlyIfStatusTransitionNewerIn) {
-		this.onlyIfStatusTransitionNewerIn = onlyIfStatusTransitionNewerIn;
-	}
+    public boolean isAssignToMyselfInSource() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this, ToStringStyle.SHORT_PREFIX_STYLE)
-			.append("sourceStatusIn", sourceStatusIn)
-			.append("targetStatusIn", targetStatusIn)
-			.append("sourceStatusToSet", sourceStatusToSet)
-			.append("targetStatusToSet", targetStatusToSet)
-			.toString();
-	}
+    public Set<String> getTargetStatusIn() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isTriggerIfIssueWasMovedBetweenProjects() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setTriggerIfIssueWasMovedBetweenProjects(boolean triggerIfIssueWasMovedBetweenProjects) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setCustomFieldsToCopyFromTargetToSource(Map<String, Map<String, String>> customFieldsToCopyFromTargetToSource) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Map<String, Map<String, String>> getCustomFieldsToCopyFromTargetToSource() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Map<String, String> getCustomFieldsToCopyFromTargetToSource(JiraIssue issue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private Map<String, String> getCustomFieldsToCopyFromTargetToSource(JiraIssueType issueType) {
+        return getCustomFieldsToCopyFromTargetToSource().getOrDefault(issueType.getName(), Collections.emptyMap());
+    }
+
+    public Context getOnlyIfStatusTransitionNewerIn() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setOnlyIfStatusTransitionNewerIn(Context onlyIfStatusTransitionNewerIn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

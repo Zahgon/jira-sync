@@ -4,25 +4,26 @@ import java.io.Serializable;
 
 public class JiraSession implements Serializable, JiraNamedBean {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private String name;
-	private String value;
+    private String name;
 
-	@Override
-	public String getName() {
-		return name;
-	}
+    private String value;
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    @Override
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getValue() {
-		return value;
-	}
+    public void setName(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setValue(String value) {
-		this.value = value;
-	}
+    public String getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setValue(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

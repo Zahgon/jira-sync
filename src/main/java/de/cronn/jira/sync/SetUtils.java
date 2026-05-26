@@ -9,28 +9,19 @@ import java.util.stream.Collectors;
 
 public final class SetUtils {
 
-	private SetUtils() {
-	}
+    private SetUtils() {
+    }
 
-	@SafeVarargs
-	public static <T> Set<T> newLinkedHashSet(T... values) {
-		return new LinkedHashSet<>(Arrays.asList(values));
-	}
+    @SafeVarargs
+    public static <T> Set<T> newLinkedHashSet(T... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static <T> Set<T> difference(Set<? extends T> universe, Set<? extends T> exclusions) {
-		if (universe == null) {
-			return Collections.emptySet();
-		}
-		if (exclusions == null) {
-			return new LinkedHashSet<>(universe);
-		}
-		return universe.stream()
-			.filter(v -> !exclusions.contains(v))
-			.collect(toLinkedHashSet());
-	}
+    public static <T> Set<T> difference(Set<? extends T> universe, Set<? extends T> exclusions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static <T> Collector<T, ?, Set<T>> toLinkedHashSet() {
-		return Collectors.toCollection(LinkedHashSet::new);
-	}
-
+    public static <T> Collector<T, ?, Set<T>> toLinkedHashSet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

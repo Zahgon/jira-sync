@@ -5,49 +5,47 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 public class JiraServerInfo extends JiraResource {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private String baseUrl;
-	private String serverTitle;
-	private String version;
+    private String baseUrl;
 
-	public JiraServerInfo() {
-	}
+    private String serverTitle;
 
-	public JiraServerInfo(String baseUrl) {
-		this.baseUrl = baseUrl;
-	}
+    private String version;
 
-	public String getBaseUrl() {
-		return baseUrl;
-	}
+    public JiraServerInfo() {
+    }
 
-	public void setBaseUrl(String baseUrl) {
-		this.baseUrl = baseUrl;
-	}
+    public JiraServerInfo(String baseUrl) {
+        this.baseUrl = baseUrl;
+    }
 
-	public String getServerTitle() {
-		return serverTitle;
-	}
+    public String getBaseUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setServerTitle(String serverTitle) {
-		this.serverTitle = serverTitle;
-	}
+    public void setBaseUrl(String baseUrl) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getVersion() {
-		return version;
-	}
+    public String getServerTitle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setVersion(String version) {
-		this.version = version;
-	}
+    public void setServerTitle(String serverTitle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this, ToStringStyle.SHORT_PREFIX_STYLE)
-			.append("baseUrl", baseUrl)
-			.append("serverTitle", serverTitle)
-			.append("version", version)
-			.toString();
-	}
+    public String getVersion() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setVersion(String version) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

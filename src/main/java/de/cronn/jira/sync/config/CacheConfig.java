@@ -2,24 +2,25 @@ package de.cronn.jira.sync.config;
 
 public class CacheConfig {
 
-	private static final String DEFAULT_DIRECTORY = "cache";
+    private static final String DEFAULT_DIRECTORY = "cache";
 
-	private boolean persistent;
-	private String directory = DEFAULT_DIRECTORY;
+    private boolean persistent;
 
-	public boolean isPersistent() {
-		return persistent;
-	}
+    private String directory = DEFAULT_DIRECTORY;
 
-	public void setPersistent(boolean persistent) {
-		this.persistent = persistent;
-	}
+    public boolean isPersistent() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getDirectory() {
-		return directory;
-	}
+    public void setPersistent(boolean persistent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setDirectory(String directory) {
-		this.directory = directory;
-	}
+    public String getDirectory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setDirectory(String directory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

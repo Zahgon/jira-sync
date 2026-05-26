@@ -6,75 +6,78 @@ import org.springframework.core.io.Resource;
 
 public class JiraConnectionProperties {
 
-	private String url;
-	private String sshJumpHost;
-	private String username;
-	private String password;
-	private BasicAuthentication basicAuth;
-	private Resource sslTrustStore;
-	private char[] sslTrustStorePassword;
+    private String url;
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this, ToStringStyle.SHORT_PREFIX_STYLE)
-			.append("url", url)
-			.append("username", username)
-			.toString();
-	}
+    private String sshJumpHost;
 
-	public String getUrl() {
-		return url;
-	}
+    private String username;
 
-	public void setUrl(String url) {
-		this.url = url;
-	}
+    private String password;
 
-	public void setSshJumpHost(String sshJumpHost) {
-		this.sshJumpHost = sshJumpHost;
-	}
+    private BasicAuthentication basicAuth;
 
-	public String getSshJumpHost() {
-		return sshJumpHost;
-	}
+    private Resource sslTrustStore;
 
-	public String getUsername() {
-		return username;
-	}
+    private char[] sslTrustStorePassword;
 
-	public void setUsername(String username) {
-		this.username = username;
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getPassword() {
-		return password;
-	}
+    public String getUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setPassword(String password) {
-		this.password = password;
-	}
+    public void setUrl(String url) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public BasicAuthentication getBasicAuth() {
-		return basicAuth;
-	}
+    public void setSshJumpHost(String sshJumpHost) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setBasicAuth(BasicAuthentication basicAuth) {
-		this.basicAuth = basicAuth;
-	}
+    public String getSshJumpHost() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Resource getSslTrustStore() {
-		return sslTrustStore;
-	}
+    public String getUsername() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSslTrustStore(Resource sslTrustStore) {
-		this.sslTrustStore = sslTrustStore;
-	}
+    public void setUsername(String username) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSslTrustStorePassword(char[] sslTrustStorePassword) {
-		this.sslTrustStorePassword = sslTrustStorePassword;
-	}
+    public String getPassword() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public char[] getSslTrustStorePassword() {
-		return sslTrustStorePassword;
-	}
+    public void setPassword(String password) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public BasicAuthentication getBasicAuth() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setBasicAuth(BasicAuthentication basicAuth) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Resource getSslTrustStore() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setSslTrustStore(Resource sslTrustStore) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setSslTrustStorePassword(char[] sslTrustStorePassword) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public char[] getSslTrustStorePassword() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

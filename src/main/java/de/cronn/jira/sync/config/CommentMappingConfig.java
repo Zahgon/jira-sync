@@ -2,40 +2,43 @@ package de.cronn.jira.sync.config;
 
 public class CommentMappingConfig {
 
-	private String titleBackgroundColor = "#dddddd";
-	private String backgroundColor = "#eeeeee";
-	private String outOfOrderTitleBackgroundColor = "#cccccc";
-	private String outOfOrderBackgroundColor = "#dddddd";
+    private String titleBackgroundColor = "#dddddd";
 
-	public String getTitleBackgroundColor() {
-		return titleBackgroundColor;
-	}
+    private String backgroundColor = "#eeeeee";
 
-	public String getBackgroundColor() {
-		return backgroundColor;
-	}
+    private String outOfOrderTitleBackgroundColor = "#cccccc";
 
-	public void setTitleBackgroundColor(String titleBackgroundColor) {
-		this.titleBackgroundColor = titleBackgroundColor;
-	}
+    private String outOfOrderBackgroundColor = "#dddddd";
 
-	public void setBackgroundColor(String backgroundColor) {
-		this.backgroundColor = backgroundColor;
-	}
+    public String getTitleBackgroundColor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getOutOfOrderBackgroundColor() {
-		return outOfOrderBackgroundColor;
-	}
+    public String getBackgroundColor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getOutOfOrderTitleBackgroundColor() {
-		return outOfOrderTitleBackgroundColor;
-	}
+    public void setTitleBackgroundColor(String titleBackgroundColor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setOutOfOrderBackgroundColor(String outOfOrderBackgroundColor) {
-		this.outOfOrderBackgroundColor = outOfOrderBackgroundColor;
-	}
+    public void setBackgroundColor(String backgroundColor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setOutOfOrderTitleBackgroundColor(String outOfOrderTitleBackgroundColor) {
-		this.outOfOrderTitleBackgroundColor = outOfOrderTitleBackgroundColor;
-	}
+    public String getOutOfOrderBackgroundColor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getOutOfOrderTitleBackgroundColor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setOutOfOrderBackgroundColor(String outOfOrderBackgroundColor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setOutOfOrderTitleBackgroundColor(String outOfOrderTitleBackgroundColor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

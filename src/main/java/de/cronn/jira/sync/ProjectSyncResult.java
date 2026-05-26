@@ -2,42 +2,43 @@ package de.cronn.jira.sync;
 
 import java.util.Collections;
 import java.util.Map;
-
 import org.springframework.util.Assert;
-
 import de.cronn.jira.sync.config.JiraProjectSync;
 import de.cronn.jira.sync.strategy.SyncResult;
 
 class ProjectSyncResult {
-	private final JiraProjectSync projectSync;
-	private final Map<SyncResult, Long> resultCounts;
-	private final boolean genericException;
 
-	public ProjectSyncResult(JiraProjectSync projectSync, Map<SyncResult, Long> resultCounts) {
-		this(projectSync, resultCounts, false);
-	}
+    private final JiraProjectSync projectSync;
 
-	private ProjectSyncResult(JiraProjectSync projectSync, Map<SyncResult, Long> resultCounts, boolean genericException) {
-		Assert.notNull(projectSync, "projectSync required");
-		Assert.notNull(projectSync, "resultCounts required");
-		this.projectSync = projectSync;
-		this.resultCounts = resultCounts;
-		this.genericException = genericException;
-	}
+    private final Map<SyncResult, Long> resultCounts;
 
-	public static ProjectSyncResult genericException(JiraProjectSync projectSync) {
-		return new ProjectSyncResult(projectSync, Collections.emptyMap(), true);
-	}
+    private final boolean genericException;
 
-	public JiraProjectSync getProjectSync() {
-		return projectSync;
-	}
+    public ProjectSyncResult(JiraProjectSync projectSync, Map<SyncResult, Long> resultCounts) {
+        this(projectSync, resultCounts, false);
+    }
 
-	public boolean hasFailed() {
-		return getCount(SyncResult.FAILED) > 0L || genericException;
-	}
+    private ProjectSyncResult(JiraProjectSync projectSync, Map<SyncResult, Long> resultCounts, boolean genericException) {
+        Assert.notNull(projectSync, "projectSync required");
+        Assert.notNull(projectSync, "resultCounts required");
+        this.projectSync = projectSync;
+        this.resultCounts = resultCounts;
+        this.genericException = genericException;
+    }
 
-	public Long getCount(SyncResult syncResult) {
-		return resultCounts.getOrDefault(syncResult, 0L);
-	}
+    public static ProjectSyncResult genericException(JiraProjectSync projectSync) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public JiraProjectSync getProjectSync() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean hasFailed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Long getCount(SyncResult syncResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

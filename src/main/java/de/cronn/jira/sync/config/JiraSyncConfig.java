@@ -2,126 +2,127 @@ package de.cronn.jira.sync.config;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import org.springframework.boot.context.properties.ConfigurationProperties;
-
 import de.cronn.jira.sync.domain.JiraProject;
 
 @ConfigurationProperties(prefix = "de.cronn.jira.sync")
 public class JiraSyncConfig {
 
-	private boolean autostart = true;
-	private CacheConfig cache = new CacheConfig();
-	private JiraConnectionProperties source;
-	private JiraConnectionProperties target;
-	private Map<String, JiraProjectSync> projects = new LinkedHashMap<>();
+    private boolean autostart = true;
 
-	private Map<String, String> priorityMapping = new LinkedHashMap<>();
-	private Map<String, String> issueTypeMapping = new LinkedHashMap<>();
-	private Map<String, String> resolutionMapping = new LinkedHashMap<>();
-	private Map<String, String> fieldMapping = new LinkedHashMap<>();
-	private DescriptionMappingConfig descriptionMapping = new DescriptionMappingConfig();
-	private CommentMappingConfig commentMapping = new CommentMappingConfig();
+    private CacheConfig cache = new CacheConfig();
 
-	public JiraConnectionProperties getSource() {
-		return source;
-	}
+    private JiraConnectionProperties source;
 
-	public void setSource(JiraConnectionProperties source) {
-		this.source = source;
-	}
+    private JiraConnectionProperties target;
 
-	public JiraConnectionProperties getTarget() {
-		return target;
-	}
+    private Map<String, JiraProjectSync> projects = new LinkedHashMap<>();
 
-	public void setTarget(JiraConnectionProperties target) {
-		this.target = target;
-	}
+    private Map<String, String> priorityMapping = new LinkedHashMap<>();
 
-	public void setProjects(Map<String, JiraProjectSync> projects) {
-		this.projects = projects;
-	}
+    private Map<String, String> issueTypeMapping = new LinkedHashMap<>();
 
-	public Map<String, JiraProjectSync> getProjects() {
-		return projects;
-	}
+    private Map<String, String> resolutionMapping = new LinkedHashMap<>();
 
-	public void setPriorityMapping(Map<String, String> priorityMapping) {
-		this.priorityMapping = priorityMapping;
-	}
+    private Map<String, String> fieldMapping = new LinkedHashMap<>();
 
-	public Map<String, String> getPriorityMapping() {
-		return priorityMapping;
-	}
+    private DescriptionMappingConfig descriptionMapping = new DescriptionMappingConfig();
 
-	public Map<String, String> getIssueTypeMapping() {
-		return issueTypeMapping;
-	}
+    private CommentMappingConfig commentMapping = new CommentMappingConfig();
 
-	public void setIssueTypeMapping(Map<String, String> issueTypeMapping) {
-		this.issueTypeMapping = issueTypeMapping;
-	}
+    public JiraConnectionProperties getSource() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setResolutionMapping(Map<String, String> resolutionMapping) {
-		this.resolutionMapping = resolutionMapping;
-	}
+    public void setSource(JiraConnectionProperties source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Map<String, String> getResolutionMapping() {
-		return resolutionMapping;
-	}
+    public JiraConnectionProperties getTarget() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setAutostart(boolean autostart) {
-		this.autostart = autostart;
-	}
+    public void setTarget(JiraConnectionProperties target) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public boolean isAutostart() {
-		return autostart;
-	}
+    public void setProjects(Map<String, JiraProjectSync> projects) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public CacheConfig getCache() {
-		return cache;
-	}
+    public Map<String, JiraProjectSync> getProjects() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setCache(CacheConfig cache) {
-		this.cache = cache;
-	}
+    public void setPriorityMapping(Map<String, String> priorityMapping) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setFieldMapping(Map<String, String> fieldMapping) {
-		this.fieldMapping = fieldMapping;
-	}
+    public Map<String, String> getPriorityMapping() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Map<String, String> getFieldMapping() {
-		return fieldMapping;
-	}
+    public Map<String, String> getIssueTypeMapping() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public DescriptionMappingConfig getDescriptionMapping() {
-		return descriptionMapping;
-	}
+    public void setIssueTypeMapping(Map<String, String> issueTypeMapping) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setDescriptionMapping(DescriptionMappingConfig descriptionMapping) {
-		this.descriptionMapping = descriptionMapping;
-	}
+    public void setResolutionMapping(Map<String, String> resolutionMapping) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public CommentMappingConfig getCommentMapping() {
-		return commentMapping;
-	}
+    public Map<String, String> getResolutionMapping() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setCommentMapping(CommentMappingConfig commentMapping) {
-		this.commentMapping = commentMapping;
-	}
+    public void setAutostart(boolean autostart) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public JiraProjectSync getProjectConfigBySourceProject(JiraProject sourceProject) {
-		return getProjects().values().stream()
-			.filter(project -> project.getSourceProject().equals(sourceProject.getKey()))
-			.findFirst()
-			.orElseThrow(() -> new IllegalArgumentException("Found no project config for '" + sourceProject + "'"));
-	}
+    public boolean isAutostart() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public JiraProjectSync getProjectConfigByTargetProject(JiraProject targetProject) {
-		return getProjects().values().stream()
-			.filter(project -> project.getTargetProject().equals(targetProject.getKey()))
-			.findFirst()
-			.orElseThrow(() -> new IllegalArgumentException("Found no project config for '" + targetProject + "'"));
-	}
+    public CacheConfig getCache() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setCache(CacheConfig cache) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setFieldMapping(Map<String, String> fieldMapping) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Map<String, String> getFieldMapping() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public DescriptionMappingConfig getDescriptionMapping() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setDescriptionMapping(DescriptionMappingConfig descriptionMapping) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public CommentMappingConfig getCommentMapping() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setCommentMapping(CommentMappingConfig commentMapping) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public JiraProjectSync getProjectConfigBySourceProject(JiraProject sourceProject) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public JiraProjectSync getProjectConfigByTargetProject(JiraProject targetProject) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
